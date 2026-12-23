@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaRobot } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { HiDownload } from "react-icons/hi";
 import heroImg from "../assets/heroImg.png";
@@ -14,288 +14,171 @@ const Hero = () => {
     t("hero_role_frontend"),
     t("hero_role_mern"),
     t("hero_role_fullstack"),
+    "AI Automation & Bug Rescue",
   ];
 
   const [index, setIndex] = useState(0);
-  const [isDark, setIsDark] = useState(false);
-
   const isArabic = i18n.language === "ar";
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % titles.length);
+      setIndex((prev) => (prev + 1) % titles.length);
     }, 3000);
     return () => clearInterval(timer);
   }, [titles.length]);
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-    return () => observer.disconnect();
-  }, []);
+  const socials = [
+    { icon: <FaGithub />, link: "https://github.com/shiful33", label: "GitHub" },
+    {
+      icon: <FaLinkedin />,
+      link: "https://www.linkedin.com/in/shiful-islam-webdeveloper",
+      label: "LinkedIn",
+    },
+    { icon: <FaXTwitter />, link: "https://x.com/PiousO_B", label: "X" },
+  ];
 
   return (
     <section
       id="hero"
-      className="dark:bg-[#160014] min-h-screen flex items-center px-6 md:px-20 transition-colors duration-500 overflow-hidden pt-40 md:pt-20 relative"
+      className="relative min-h-screen flex items-center px-6 md:px-16 lg:px-24 pt-28 pb-16 overflow-hidden bg-[#fffaf6] dark:bg-[#120010] transition-colors duration-300"
     >
-      {/* --- LIGHT MODE DYNAMIC BACKGROUND --- */}
-      {!isDark && (
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          {[...Array(6)].map((_, i) => (
-            <motion.div
-              key={i}
-              animate={{
-                y: [0, -100, 0],
-                x: [0, Math.random() * 50 - 25, 0],
-                rotate: [0, 180, 360],
-                scale: [1, 1.2, 1],
-              }}
-              transition={{
-                duration: Math.random() * 10 + 15,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="absolute border rounded-full border-orange-500/10 bg-gradient-to-br from-orange-500/5 to-transparent"
-              style={{
-                width: Math.random() * 300 + 100 + "px",
-                height: Math.random() * 300 + 100 + "px",
-                top: Math.random() * 100 + "%",
-                left: Math.random() * 100 + "%",
-              }}
-            />
-          ))}
-          <div
-            className="absolute inset-0 opacity-[0.03] dark:opacity-0"
-            style={{
-              backgroundImage: `radial-gradient(#ff6900 1px, transparent 1px)`,
-              backgroundSize: "40px 40px",
-            }}
-          ></div>
-        </div>
-      )}
+      {/* Subtle static ambient glow */}
+      <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-orange-500/15 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
 
-      {/* REALISTIC SPACE BACKGROUND (Dark Mode) */}
-      {isDark && (
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          {[...Array(50)].map((_, i) => (
-            <motion.div
-              key={i}
-              animate={{ opacity: [0.2, 1, 0.2], scale: [1, 1.5, 1] }}
-              transition={{ duration: Math.random() * 3 + 2, repeat: Infinity }}
-              className="absolute bg-white rounded-full shadow-[0_0_8px_white]"
-              style={{
-                width: Math.random() * 2 + 1 + "px",
-                height: Math.random() * 2 + 1 + "px",
-                top: Math.random() * 100 + "%",
-                left: Math.random() * 100 + "%",
-              }}
-            />
-          ))}
-        </div>
-      )}
-
-      <div className="container relative z-10 grid items-center grid-cols-1 gap-12 mx-auto md:grid-cols-2">
-        {/* Left Content */}
+      <div className="container relative z-10 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left: Copy & CTA */}
         <motion.div
-          initial={{ opacity: 0, x: -70 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className={`relative z-10 font-body ${isArabic ? "text-right" : "text-left"}`}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
           dir={isArabic ? "rtl" : "ltr"}
+          className={`lg:col-span-7 ${isArabic ? "text-right" : "text-left"}`}
         >
-          <motion.h4
-            whileHover={{ scale: 1.05 }}
-            className="mb-2 text-lg font-bold tracking-[0.3em] text-[#ff6900] font-title title-shadow-sm"
-          >
-            {t("hero_welcome")}
-          </motion.h4>
-          <h1 className="text-2xl md:text-4xl font-extrabold mb-8 md:mb-16 text-[#000b69] dark:text-white leading-tight font-title text-shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-5 rounded-full text-xs font-semibold bg-orange-500/10 text-white-200 dark:text-orange-400 border border-orange-500/20  title-shadow-sm">
+            <FaRobot className="text-2xl text-white title-shadow-md" />
+            <span>{t("hero_welcome")}</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-4 title-premium">
             {t("hero_hello")}{" "}
-            <span className="text-[#ff6900] relative">
+            <span className="text-[#ff6900] underline decoration-orange-500/40 decoration-4 underline-offset-8">
               {t("hero_name_only")}
-              <svg
-                className="absolute left-0 w-full lg:-bottom-16"
-                viewBox="0 0 100 20"
-                preserveAspectRatio="none"
-              >
-                <motion.path
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.5, delay: 0.5 }}
-                  d="M0 15 Q 50 0 100 15"
-                  fill="none"
-                  stroke="#ff6900"
-                  strokeWidth="4"
-                />
-              </svg>
             </span>
           </h1>
-          <div className="flex items-center h-16 mb-4">
-            <h2 className="text-[21px] font-semibold text-[#01073d] md:text-[30px] dark:text-gray-300 text-shadow-sm">
-              {t("hero_passionate")}{" "}
-              <span className="inline-block">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={titles[index]}
-                    initial={{ y: 30, opacity: 0, skewY: 10 }}
-                    animate={{ y: 0, opacity: 1, skewY: 0 }}
-                    exit={{ y: -30, opacity: 0, skewY: -10 }}
-                    transition={{ duration: 0.6, ease: "backOut" }}
-                    className="block ml-2 text-[#ff6900] drop-shadow-lg"
-                  >
-                    {titles[index]}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            </h2>
+
+          <div className="flex flex-wrap items-center gap-2.5 text-xl sm:text-2xl lg:text-2xl font-bold text-slate-600 dark:text-zinc-300 mb-6 min-h-[2.5rem] title-premium">
+            <span>{t("hero_passionate")}</span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={titles[index]}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="text-[#ff6900]"
+              >
+                {titles[index]}
+              </motion.span>
+            </AnimatePresence>
           </div>
 
-          {/* --- FIX: CODE EDITOR BOX WITH LANGUAGE KEY --- */}
-          <div className="relative max-w-xl py-5 mb-8 overflow-hidden font-mono bg-[#ffffe7] dark:bg-[#02001a] border shadow-2xl text-sm backdrop-blur-sm rounded-xl border-white/10">
-            {/* Window Controls */}
-            <div className={`flex gap-1.5 px-4 mb-4 border-b border-white/5 pb-2 opacity-80 ${isArabic ? "flex-row-reverse" : ""}`}>
-              <div className="w-2.5 h-2.5 bg-[#ff5f56] rounded-full shadow-inner"></div>
-              <div className="w-2.5 h-2.5 bg-[#ffbd2e] rounded-full shadow-inner"></div>
-              <div className="w-2.5 h-2.5 bg-[#27c93f] rounded-full shadow-inner"></div>
-              <span className={`font-sans text-xs text-yellow-500 ${isArabic ? "mr-2" : "ml-2"}`}>
-                shiful.js
-              </span>
+          {/* Clean compact code snippet */}
+          <div className="max-w-xl rounded-2xl bg-zinc-950 text-zinc-200 border border-white/10 shadow-xl overflow-hidden mb-8 font-mono text-sm">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-white/5 border-b border-white/10 text-xs text-zinc-400">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+              </div>
+              <span>shiful.config.js</span>
             </div>
-
-            <div className="px-4 leading-relaxed tracking-tight">
+            <div className="p-4 leading-relaxed">
               <span className="text-purple-400">const</span>{" "}
-              <span className="text-blue-400">bio</span> ={" "}
+              <span className="text-sky-400">focus</span> ={" "}
               <span className="text-orange-400">"</span>
-              <span className="text-[#01073d] dark:text-[#d8d7d7]">
-                <Typewriter
-                  key={i18n.language} // ল্যাঙ্গুয়েজ চেঞ্জ হলে এটি রিস্টার্ট হবে
-                  options={{
-                    strings: [t("hero_desc")],
-                    autoStart: true,
-                    loop: false,
-                    delay: 30,
-                    cursor: "▎",
-                    wrapperClassName: "inline",
-                  }}
-                />
-              </span>
-              <span className="text-orange-400">"</span>
-              <span className="text-[#01073d] dark:text-white">;</span>
+              <Typewriter
+                key={i18n.language}
+                options={{
+                  strings: [t("hero_desc")],
+                  autoStart: true,
+                  loop: false,
+                  delay: 28,
+                  cursor: "|",
+                  wrapperClassName: "inline",
+                }}
+              />
+              <span className="text-orange-400">"</span>;
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-4">
-            <motion.a
+          {/* Actions + Socials */}
+          <div className="flex flex-wrap items-center gap-4">
+            <a
               href="https://wa.me/8801711037548"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0 0 25px rgba(255, 105, 0, 0.5)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="px-10 py-4 font-bold text-white transition-all bg-gradient-to-r from-[#ff6900] to-[#e05e00] rounded-full shadow-xl cursor-pointer text-shadow-sm flex items-center justify-center"
+              className="px-7 py-3.5 rounded-xl font-bold text-white bg-[#ff6900] hover:bg-orange-600 transition shadow-lg shadow-orange-500/25"
             >
               {t("hero_talk")}
-            </motion.a>
+            </a>
 
-            <motion.a
-              whileHover={{ y: -5 }}
+            <a
               href="/Shiful_Resume.pdf"
               download="Shiful_Resume.pdf"
-              className="flex items-center gap-3 px-8 py-4 font-bold text-[#ff6900] border-2 border-[#ff6900] rounded-full hover:bg-[#ff6900] hover:text-white transition-all duration-300 group text-shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold border border-orange-500/50 text-orange-600 dark:text-orange-400 hover:bg-orange-500 hover:text-white transition"
             >
-              {t("hero_cv")}{" "}
-              <HiDownload className="text-2xl transition-transform group-hover:rotate-12" />
-            </motion.a>
+              {t("hero_cv")}
+              <HiDownload className="text-xl" />
+            </a>
+
+            <div className="flex items-center gap-2 ml-1">
+              {socials.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="w-11 h-11 rounded-xl flex items-center justify-center bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-white/10 hover:bg-[#ff6900] hover:text-white hover:border-[#ff6900] transition text-lg"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
           </div>
         </motion.div>
 
-        {/* Right Content - Hero Image */}
-        <div className="relative flex items-center justify-center mt-20 lg:mt-0">
-          <motion.div
-            animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.4, 0.2] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            className="absolute w-72 h-72 md:w-[500px] md:h-[500px] bg-orange-500 rounded-full blur-[120px] -z-10"
-          />
-
-          <div className="relative w-75 h-75 md:w-[420px] md:h-[420px] p-1 flex items-center justify-center mb-30 md:mb-0">
-            {/* Neon border */}
-            <div className="absolute inset-0 overflow-hidden rounded-[40px] rotate-[15deg]">
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_300deg,#ff6900_360deg)] opacity-100"
-              />
-            </div>
-
-            {/* Main image content */}
-            <div className="relative w-full h-full bg-[#FFF1E7] dark:bg-[#200113] rounded-[38px] rotate-[15deg] overflow-hidden flex items-center justify-center border-4 border-white/5 shadow-2xl transition-colors duration-500">
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="-rotate-[15deg] w-full h-full scale-125 md:scale-110"
-              >
-                <img
-                  src={heroImg}
-                  alt="Shiful"
-                  className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500"
-                />
-              </motion.div>
-            </div>
-
-            {/* Social Icons */}
-            <div className="absolute z-30 flex flex-col gap-4 -translate-y-1/2 -right-16 md:-right-30 top-1/2">
-              {[
-                { icon: <FaGithub />, link: "https://github.com/shiful33" },
-                { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/shiful-islam-webdeveloper" },
-                { icon: <FaXTwitter />, link: "https://x.com/PiousO_B" },
-              ].map((social, idx) => (
-                <motion.a
-                  key={idx}
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 + idx * 0.1 }}
-                  whileHover={{
-                    scale: 1.2,
-                    x: 5,
-                    backgroundColor: "#ff6900",
-                    color: "#fff",
-                  }}
-                  className="w-10 h-10 md:w-14 md:h-14 flex items-center justify-center bg-white dark:bg-zinc-800 text-[#021b52] dark:text-white rounded-2xl shadow-xl border border-gray-100 dark:border-white/10 transition-all cursor-pointer text-2xl"
-                >
-                  {social.icon}
-                </motion.a>
-              ))}
-            </div>
-
-            {/* Experience base */}
-            <motion.div
-              animate={{ y: [0, 15, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute z-20 hidden p-4 text-gray-600 bg-white border border-gray-100 shadow-2xl -bottom-10 right-12 dark:bg-zinc-800 rounded-2xl dark:border-white/10 md:block text-shadow-sm"
-            >
-              <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-10 h-10 font-bold text-white bg-orange-500 rounded-lg">
-                  3+
-                </div>
-                <div className="text-xs font-bold tracking-tighter uppercase dark:text-white">
-                  Years Of <br /> Experience
-                </div>
-              </div>
-            </motion.div>
+        {/* Right: Clean Portrait Frame */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="lg:col-span-5 relative flex justify-center"
+        >
+          <div className="relative w-72 sm:w-88 lg:w-[390px] aspect-[4/4.6] rounded-3xl overflow-hidden border border-orange-500/20 bg-gradient-to-b from-orange-500/10 to-transparent shadow-2xl">
+            <img
+              src={heroImg}
+              alt="Shiful"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
-        </div>
+
+          {/* Single clean stat badge */}
+          <div className="hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur border border-slate-200 dark:border-white/10 shadow-xl absolute -bottom-5 left-4 lg:left-2">
+            <div className="w-11 h-11 rounded-xl bg-[#ff6900] text-white font-extrabold flex items-center justify-center text-base">
+              3+
+            </div>
+            <div className="leading-tight">
+              <div className="text-sm font-bold text-slate-900 dark:text-white">
+                Years Experience
+              </div>
+              <div className="text-xs text-slate-500 dark:text-zinc-400">
+                Web · AI · Bug Fixes
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

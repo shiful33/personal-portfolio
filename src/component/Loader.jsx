@@ -14,17 +14,17 @@ const Loader = () => {
         transition={{ duration: 0.5 }}
         className="text-center"
       >
-        <h1 className="text-3xl font-extrabold tracking-widest text-[#000b69] md:text-5xl text-shadow-sm font-title">
+        <h1 className="text-2xl font-extrabold tracking-widest text-[#000b69] md:text-5xl text-shadow-sm font-title title-premium">
           Shiful Islam<span className="text-orange-500">.</span>
         </h1>
-        
-        <motion.div 
+
+        <motion.div
           initial={{ width: 0 }}
           animate={{ width: "100%" }}
           transition={{ duration: 1.5, ease: "easeInOut" }}
           className="h-[4px] bg-orange-500 mt-2"
         />
-        
+
         <p className="mt-4 tracking-widest text-gray-500 uppercase text-md text-shadow-sm">
           Portfolio is Loading...
         </p>

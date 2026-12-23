@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next"; // ১. ইমপোর্ট করো
-import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
+import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs, FaRobot } from "react-icons/fa";
 import {
   SiTailwindcss,
   SiExpress,
@@ -11,38 +11,14 @@ import {
 } from "react-icons/si";
 
 const Skills = () => {
-  const { t } = useTranslation(); // ২. হুক কল করো
+  const { t } = useTranslation();
 
   const skills = [
     {
-      name: "React",
-      icon: <FaReact />,
-      color: "text-[#61DBFB]",
-      shadow: "group-hover:shadow-[#61DBFB]/30",
-    },
-    {
-      name: "Node.js",
-      icon: <FaNodeJs />,
-      color: "text-[#68a063]",
-      shadow: "group-hover:shadow-[#68a063]/30",
-    },
-    {
-      name: "JavaScript",
-      icon: <FaJs />,
-      color: "text-[#f7df1e]",
-      shadow: "group-hover:shadow-[#f7df1e]/30",
-    },
-    {
-      name: "MongoDB",
-      icon: <SiMongodb />,
-      color: "text-[#47A248]",
-      shadow: "group-hover:shadow-[#47A248]/30",
-    },
-    {
-      name: "Express",
-      icon: <SiExpress />,
-      color: "text-gray-400",
-      shadow: "group-hover:shadow-gray-400/30",
+      name: "HTML5",
+      icon: <FaHtml5 />,
+      color: "text-[#e34c26]",
+      shadow: "group-hover:shadow-[#e34c26]/30",
     },
     {
       name: "Tailwind",
@@ -51,22 +27,22 @@ const Skills = () => {
       shadow: "group-hover:shadow-[#38bdf8]/30",
     },
     {
-      name: "HTML5",
-      icon: <FaHtml5 />,
-      color: "text-[#e34c26]",
-      shadow: "group-hover:shadow-[#e34c26]/30",
+      name: "JavaScript",
+      icon: <FaJs />,
+      color: "text-[#f7df1e]",
+      shadow: "group-hover:shadow-[#f7df1e]/30",
     },
     {
-      name: "CSS3",
-      icon: <FaCss3Alt />,
-      color: "text-[#264de4]",
-      shadow: "group-hover:shadow-[#264de4]/30",
+      name: "React",
+      icon: <FaReact />,
+      color: "text-[#61DBFB]",
+      shadow: "group-hover:shadow-[#61DBFB]/30",
     },
     {
-      name: "Firebase",
-      icon: <SiFirebase />,
-      color: "text-[#ffca28]",
-      shadow: "group-hover:shadow-[#ffca28]/30",
+      name: "Express",
+      icon: <SiExpress />,
+      color: "text-gray-400",
+      shadow: "group-hover:shadow-gray-400/30",
     },
     {
       name: "Next.js",
@@ -74,6 +50,32 @@ const Skills = () => {
       color: "text-[#000000] dark:text-white",
       shadow: "group-hover:shadow-white/20",
     },
+    {
+      name: "Node.js",
+      icon: <FaNodeJs />,
+      color: "text-[#68a063]",
+      shadow: "group-hover:shadow-[#68a063]/30",
+    },
+    {
+      name: "MongoDB",
+      icon: <SiMongodb />,
+      color: "text-[#47A248]",
+      shadow: "group-hover:shadow-[#47A248]/30",
+    },
+
+    {
+      name: "Firebase",
+      icon: <SiFirebase />,
+      color: "text-[#ffca28]",
+      shadow: "group-hover:shadow-[#ffca28]/30",
+    },
+    {
+      name: "AI Automation",
+      icon: <FaRobot />,
+      color: "text-[#ffca28]",
+      shadow: "group-hover:shadow-[#ffca28]/30",
+    },
+
   ];
 
   return (
@@ -90,7 +92,7 @@ const Skills = () => {
             viewport={{ once: true }}
             className="font-bold tracking-[0.3em] text-orange-500 uppercase text-sm mb-2"
           >
-            {t("skills_title")} 
+            {t("skills_title")}
           </motion.h4>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}

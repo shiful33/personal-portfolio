@@ -1,12 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next"; // ১. ইমপোর্ট
-import { FaCode, FaLayerGroup, FaServer, FaCubes } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
+import { FaCode, FaLayerGroup, FaServer, FaCubes, FaRobot } from "react-icons/fa";
 
 const Services = () => {
-  const { t } = useTranslation(); // ২. হুক কল
-
-  // ৩. অ্যারেটি কম্পোনেন্টের ভেতরে নিয়ে আসা হয়েছে যাতে t() ফাংশন কাজ করে
+  const { t } = useTranslation();
   const services = [
     {
       id: "01",
@@ -16,6 +14,7 @@ const Services = () => {
       tech: "React.js, Tailwind CSS, Framer Motion",
       color: "from-blue-500 to-cyan-400",
     },
+
     {
       id: "02",
       title: t("ser_mern_title"),
@@ -24,6 +23,7 @@ const Services = () => {
       tech: "MongoDB, Express, React, Node.js",
       color: "from-orange-500 to-yellow-500",
     },
+
     {
       id: "03",
       title: t("ser_full_title"),
@@ -32,11 +32,20 @@ const Services = () => {
       tech: "Next.js, REST APIs, Cloud (Vercel/Firebase)",
       color: "from-green-500 to-emerald-400",
     },
+
+    {
+      id: "04",
+      title: "AI Automation & Bug Rescue",
+      icon: <FaRobot />, // react-icons/fa থেকে ইমপোর্ট করুন
+      desc: "Workflow automation, AI agents, API debugging, and performance rescue.",
+      tech: "Webhooks, LLM Pipelines, Node/React Profiling",
+      color: "from-purple-500 to-pink-500",
+    }
   ];
 
   return (
     <section id="services" className="py-40 px-6 relative w-full max-w-full overflow-hidden dark:bg-[#160014] m-0 border-none">
-      
+
       {/* Background Animated Icon */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <motion.div
