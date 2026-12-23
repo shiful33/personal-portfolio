@@ -1,13 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { 
-  FaGraduationCap, 
-  FaAward, 
-  FaShieldAlt, 
+import {
+  FaGraduationCap,
+  FaAward,
   FaLaptopCode,
   FaCalendarAlt,
-  FaBuilding
+  FaBuilding,
+  FaRobot
 } from "react-icons/fa";
 
 const Certification = () => {
@@ -18,7 +18,7 @@ const Certification = () => {
     {
       id: 1,
       company: "Programming Hero",
-      subject: "Frontend Developer",
+      subject: "Mern Stack Web Developer",
       duration: "01/06/2025 To 31/01/2026",
       icon: <FaLaptopCode />,
       color: "from-[#ff6900] to-[#e05e00]",
@@ -42,10 +42,10 @@ const Certification = () => {
     {
       id: 4,
       company: "MSB Academy",
-      subject: "Certified Ethical Hacking Masterclass in Bangla",
-      duration: "01/04/2023 To 30/06/2023",
-      icon: <FaShieldAlt />,
-      color: "from-green-500 to-teal-600",
+      subject: "AI Automation & Intelligent Workflow Development",
+      duration: "01/04/2026 To 30/10/2026",
+      icon: <FaRobot />,
+      color: "from-cyan-500 to-blue-600",
     },
   ];
 
@@ -60,17 +60,17 @@ const Certification = () => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 40, scale: 0.95 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       scale: 1,
       transition: { duration: 0.6, ease: "easeOut" }
     },
   };
 
   return (
-    <section 
-      id="certifications" 
+    <section
+      id="certifications"
       className="py-24 px-6 md:px-20 dark:bg-[#160014] transition-colors duration-500 relative overflow-hidden"
     >
       {/* Background Decorative Glow */}
@@ -81,7 +81,7 @@ const Certification = () => {
 
       <div className="container relative z-10 mx-auto">
         {/* Section Heading */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -97,7 +97,7 @@ const Certification = () => {
         </motion.div>
 
         {/* Cards Grid */}
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -113,14 +113,29 @@ const Certification = () => {
             >
               {/* Outer Glow Effect */}
               <div className={`absolute -inset-0.5 bg-gradient-to-r ${cert.color} rounded-[2.5rem] blur opacity-10 group-hover:opacity-40 transition duration-500`}></div>
-              
+
               {/* Main Content Card */}
               <div className="relative bg-white/80 dark:bg-[#02001a]/60 backdrop-blur-xl border border-white/10 p-6 rounded-[2.5rem] shadow-2xl h-full flex flex-col md:flex-row gap-6 items-center md:items-start transition-all duration-500 group-hover:bg-white dark:group-hover:bg-[#02001a]">
-                
+
                 {/* Icon Section */}
-                <div className={`flex-shrink-0 w-16 h-16 rounded-3xl bg-gradient-to-br ${cert.color} flex items-center justify-center text-white text-3xl shadow-xl transform group-hover:rotate-6 transition-transform duration-500`}>
+                <motion.div
+                  animate={{
+                    y: [0, -8, 0],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: cert.id * 0.3,
+                  }}
+                  whileHover={{
+                    scale: 1.12,
+                    rotate: 5,
+                  }}
+                  className={`flex-shrink-0 w-16 h-16 rounded-3xl bg-gradient-to-br ${cert.color} flex items-center justify-center text-white text-3xl shadow-xl`}
+                >
                   {cert.icon}
-                </div>
+                </motion.div>
 
                 {/* Info Section */}
                 <div className={`flex-grow ${isArabic ? "text-right" : "text-left"}`} dir={isArabic ? "rtl" : "ltr"}>

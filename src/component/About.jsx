@@ -1,13 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import aboutImg from "../assets/aboutImg.jpg";
+import aboutImg from "../assets/aboutImg.png";
 
 const About = () => {
   const { t } = useTranslation();
 
   const stats = [
-    { label: t("about_exp_title"), value: "2+" },
+    { label: t("about_exp_title"), value: "3+" },
     { label: t("about_project_title"), value: "20+" },
     { label: t("about_client_title"), value: "15+" },
   ];

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTranslation } from "react-i18next"; // i18n ইমপোর্ট
+import { useTranslation } from "react-i18next";
 import {
   FaGithub,
   FaExternalLinkAlt,
@@ -15,12 +15,12 @@ import {
 import { projectsData } from "./projectsData";
 
 const Projects = () => {
-  const { t } = useTranslation(); // অনুবাদ হুক
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
   const projectsPerPage = 3;
 
-  // ক্যাটাগরিগুলো অনুবাদের সাথে ম্যাপিং
+  // categories
   const categories = [
     { name: "All", label: t("cat_all"), icon: <FaGlobe /> },
     { name: "Frontend", label: t("cat_frontend"), icon: <FaReact /> },
@@ -90,11 +90,10 @@ const Projects = () => {
             <button
               key={cat.name}
               onClick={() => handleTabChange(cat.name)}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-300 cursor-pointer ${
-                activeTab === cat.name
-                  ? "bg-orange-500 text-white shadow-lg shadow-orange-500/30 scale-105"
-                  : "bg-gray-100 dark:bg-zinc-900 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-zinc-800 border border-transparent dark:border-zinc-800"
-              }`}
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-300 cursor-pointer ${activeTab === cat.name
+                ? "bg-orange-500 text-white shadow-lg shadow-orange-500/30 scale-105"
+                : "bg-gray-100 dark:bg-zinc-900 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-zinc-800 border border-transparent dark:border-zinc-800"
+                }`}
             >
               <span
                 className={`text-lg ${activeTab === cat.name ? "text-white" : "text-orange-500"}`}
@@ -136,7 +135,7 @@ const Projects = () => {
 
                 <div className="flex flex-col flex-grow p-7">
                   <h3 className="text-[20px] font-bold text-[#021b52] dark:text-gray-100 mb-3 leading-tight group-hover:text-orange-500 transition-colors">
-                    
+
                     {project.title_key ? t(project.title_key) : project.title}
                   </h3>
                   <p className="text-gray-500 dark:text-gray-400 text-[13px] leading-relaxed mb-6 line-clamp-3">
@@ -156,18 +155,22 @@ const Projects = () => {
 
                   {/* Action Buttons */}
                   <div className="flex items-center gap-3 mt-auto">
-                    <motion.a
-                      whileTap={{ scale: 0.95 }}
-                      href={project.github}
-                      target="_blank"
-                      className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-white text-[12px] font-bold rounded-xl hover:bg-zinc-200 transition-all"
-                    >
-                      <FaGithub size={16} /> GitHub
-                    </motion.a>
+                    {project.github && project.github !== "#" && (
+                      <motion.a
+                        whileTap={{ scale: 0.95 }}
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-white text-[12px] font-bold rounded-xl hover:bg-zinc-200 transition-all"
+                      >
+                        <FaGithub size={16} /> GitHub
+                      </motion.a>
+                    )}
                     <motion.a
                       whileTap={{ scale: 0.95 }}
                       href={project.live}
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-orange-500 text-white text-[12px] font-bold rounded-xl hover:bg-orange-600 shadow-lg transition-all"
                     >
                       <FaExternalLinkAlt size={14} /> {t("live_demo")}
@@ -194,11 +197,10 @@ const Projects = () => {
                 <button
                   key={i}
                   onClick={() => setCurrentPage(i + 1)}
-                  className={`w-11 h-11 rounded-xl font-bold text-sm transition-all cursor-pointer ${
-                    currentPage === i + 1
-                      ? "bg-orange-500 text-white scale-110"
-                      : "bg-gray-100 dark:bg-zinc-800 text-gray-400"
-                  }`}
+                  className={`w-11 h-11 rounded-xl font-bold text-sm transition-all cursor-pointer ${currentPage === i + 1
+                    ? "bg-orange-500 text-white scale-110"
+                    : "bg-gray-100 dark:bg-zinc-800 text-gray-400"
+                    }`}
                 >
                   {i + 1}
                 </button>

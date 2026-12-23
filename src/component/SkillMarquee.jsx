@@ -1,13 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { 
-  FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDatabase, FaGitAlt 
+import {
+  FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDatabase, FaGitAlt,
+  FaRobot
 } from "react-icons/fa";
 import { SiTailwindcss, SiMongodb, SiExpress, SiFirebase, SiFramer, SiNextdotjs, SiVite } from "react-icons/si";
 
 const skills = [
   { icon: <FaHtml5 />, name: "HTML5", color: "#E34F26" },
-  { icon: <FaCss3Alt />, name: "CSS3", color: "#1572B6" },
+  { icon: <FaRobot />, name: "AI Agent", color: "#1572B6" },
   { icon: <FaJs />, name: "JavaScript", color: "#F7DF1E" },
   { icon: <FaReact />, name: "React", color: "#61DAFB" },
   { icon: <SiNextdotjs />, name: "Next.js", color: "#000000" },
@@ -45,7 +46,7 @@ const SkillMarquee = () => {
               key={idx}
               className="flex items-center gap-3 mx-8 cursor-pointer group"
             >
-              <div 
+              <div
                 className="text-4xl transition-transform duration-300 md:text-5xl group-hover:scale-125"
                 style={{ color: skill.color }}
               >

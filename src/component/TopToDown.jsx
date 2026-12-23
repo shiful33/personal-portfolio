@@ -35,12 +35,12 @@ const TopToDown = () => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-[999] p-3 rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30 cursor-pointer border-2 border-white/20 hover:bg-orange-600 transition-colors"
+          className="fixed bottom-8 right-8 z-[999] p-3 rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30 cursor-pointer border-2 border-white/20 hover:bg-orange-600 transition-colors title-premium"
           title="Go to Top"
         >
           <FaArrowUp className="text-xl" />
-          
-          <span className="absolute inset-0 bg-orange-500 rounded-2xl animate-ping opacity-20 -z-10"></span>
+
+          <span className="absolute inset-0 bg-orange-500 rounded-2xl animate-ping opacity-20 -z-10 title-premium"></span>
         </motion.button>
       )}
     </AnimatePresence>

@@ -32,7 +32,7 @@ const Logo = () => {
           }}
           className="absolute inset-0 bg-orange-500 rounded-xl"
         />
-        
+
         <motion.span
           variants={{
             hover: { rotate: 360, scale: 1.1 },
@@ -45,7 +45,7 @@ const Logo = () => {
         </motion.span>
       </div>
 
-      <div className="flex overflow-hidden font-black text-gray-700 text-[22px] dark:text-white font-title tracking-tight">
+      <div className="flex overflow-hidden font-black text-gray-700 text-[22px] dark:text-white font-title tracking-tight title-premium">
         {logoText.split("").map((char, i) => (
           <motion.span
             key={i}
@@ -56,7 +56,7 @@ const Logo = () => {
             {char}
           </motion.span>
         ))}
-        
+
         <motion.span
           variants={{
             hover: { scale: [1, 1.5, 1], color: "#ff6900" },
